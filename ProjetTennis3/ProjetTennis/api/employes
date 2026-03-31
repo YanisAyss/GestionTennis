@@ -1,0 +1,27 @@
+<?php
+header("Content-Type: application/json");
+
+$pdo = new PDO(
+    "mysql:host=localhost;dbname=tennisclub;charset=utf8",
+    "root",
+    ""
+);
+
+$sql = "
+SELECT 
+    l.id_licencie AS id,
+    l.nom,
+    l.prenom,
+    l.email,
+    p.date_entree,
+    t.libelle AS poste
+FROM personnel p
+JOIN licencie l ON p.fk_id_licencie = l.id_licencie
+JOIN type_personnel t ON p.fk_id_type = t.id_type
+WHERE p.actif = 1
+";
+
+$stmt = $pdo->query($sql);
+$employes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+echo json_encode($employes);
