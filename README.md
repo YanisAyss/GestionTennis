@@ -108,7 +108,7 @@ Un **trigger SQL** est mis en place :
 ## 6. Délai  
 
 ### 6.1 Date de livraison  
-Projet réalisé durant l’année scolaire 2024-2025.
+Projet réalisé durant l’année scolaire 2025-2026.
 
 ---
 
